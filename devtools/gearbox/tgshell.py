@@ -46,6 +46,10 @@ class ShellCommand(Command):
         return parser
 
     def take_action(self, opts):
+        # Mark that code is running inside tgshell so that imported
+        # packages (e.g. TGScheduler) can detect it via os.environ.
+        os.environ['TG_TGSHELL'] = '1'
+
         config_file = opts.config_file
         config_name = 'config:%s' % config_file
         here_dir = os.getcwd()
